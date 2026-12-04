@@ -1,0 +1,10 @@
+{
+  "name": "mcp-ads",
+  "version": "1.0.2",
+  "description": "Run Google Ads, Meta, TikTok, LinkedIn, GA4 & Search Console from chat. Changes wait for approval.",
+  "mcpServers": {
+    "mcp-ads": {
+      "httpUrl": "https://mcp-ads.com/mcp-slim"
+    }
+  }
+}

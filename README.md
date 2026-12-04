@@ -129,8 +129,9 @@ project) and restart Cursor:
 **Codex.** Add `[mcp_servers.mcp-ads]` with `url = "https://mcp-ads.com/mcp-slim"`
 to `~/.codex/config.toml`. ([Guide](https://mcp-ads.com/docs/ai-clients/codex?utm_source=github&utm_medium=readme&utm_campaign=oss_repo))
 
-**Gemini CLI.** Add an `mcp-ads` entry with the URL to `~/.gemini/settings.json`
-and run `/mcp` to check it. ([Guide](https://mcp-ads.com/docs/ai-clients/gemini-cli?utm_source=github&utm_medium=readme&utm_campaign=oss_repo))
+**Gemini CLI.** Install it as an extension with
+`gemini extensions install https://github.com/RoyAzran/mcp-ads`, or add an
+`mcp-ads` entry with the URL to `~/.gemini/settings.json`, then run `/mcp` to check it. ([Guide](https://mcp-ads.com/docs/ai-clients/gemini-cli?utm_source=github&utm_medium=readme&utm_campaign=oss_repo))
 
 **Grok.** On grok.com: + → Connectors → New Connector → Custom, paste the URL
 and finish the sign-in. ([Guide](https://mcp-ads.com/docs/ai-clients/grok?utm_source=github&utm_medium=readme&utm_campaign=oss_repo))
