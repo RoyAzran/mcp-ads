@@ -1,0 +1,55 @@
+{
+  "name": "mcp-ads",
+  "version": "0.1.0",
+  "description": "Official MCP Ads SDK and CLI: connect your customers' Meta Ads, Google Ads, GA4 and Search Console accounts and run 3,000+ marketing tools on them through the MCP Ads Developer API.",
+  "license": "MIT",
+  "homepage": "https://mcp-ads.com/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RoyAzran/mcp-ads.git",
+    "directory": "sdk/js"
+  },
+  "bugs": "https://mcp-ads.com/support",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "mcp-ads": "./dist/cli.js"
+  },
+  "files": [
+    "dist/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/client.test.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.3.0"
+  },
+  "keywords": [
+    "mcp-ads",
+    "mcp",
+    "model-context-protocol",
+    "google-ads",
+    "meta-ads",
+    "facebook-ads",
+    "ga4",
+    "search-console",
+    "advertising",
+    "marketing-api",
+    "sdk",
+    "cli"
+  ]
+}

@@ -282,6 +282,16 @@ MCP_ADS_BASE_URL=http://127.0.0.1:8000 npx -y @marketingmcp/cli
 MCP_ADS_API_KEY=mcp_live_xxx npx -y @marketingmcp/cli
 ```
 
+## The JavaScript SDK
+
+Building a product that connects your own customers' ad accounts? [`sdk/js/`](sdk/js/) is `mcp-ads`, the
+typed client and CLI for the hosted Developer API ([OpenAPI](https://mcp-ads.com/v1/openapi.json)):
+
+```bash
+npm install mcp-ads
+MCP_ADS_API_KEY=mcp_live_xxx npx mcp-ads tools
+```
+
 ## A note on Google Ads Transparency
 
 `tools/google_ads_transparency.py` reads Google's public Ads Transparency
