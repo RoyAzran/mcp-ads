@@ -20,7 +20,7 @@
     }
   },
   "bin": {
-    "mcp-ads": "./dist/cli.js"
+    "mcp-ads": "dist/cli.js"
   },
   "files": [
     "dist/",
