@@ -33,6 +33,24 @@ const accounts = await ads.tools.run('meta_ads_action', 'meta_ads_list_ad_accoun
 
 // Test mode: check a call (action, key scope, profile, required arguments) without running it.
 const check = await ads.tools.dryRun('meta_ads_action', 'meta_ads_update_status', { status: 'PAUSED' }, { profileId: profile.id })
+
+// A slow report: start it as a job (202 Accepted) and wait for the result.
+const report = await ads.tools.runAsync('ga4_action', 'ga4_run_report', { /* ... */ }, { profileId: profile.id })
+// Or start it and follow it yourself:
+const job = await ads.tools.start('ga4_action', 'ga4_run_report', { /* ... */ }, { profileId: profile.id })
+const sameJob = await ads.jobs.get(job.id)   // queued | running | succeeded | failed
+
+// Lists come in pages (items, has_more, next_cursor). iterate() follows the cursors for you.
+for await (const p of ads.profiles.iterate()) console.log(p.id)
+```
+
+### Sandbox (no key)
+
+```ts
+import { sandboxCheck } from 'mcp-ads'
+
+// Checks the action and arguments against the tool's schema. Nothing reaches a platform.
+const result = await sandboxCheck('meta_ads_action', 'meta_ads_get_insights', { date_preset: 'last_7d' })
 ```
 
 Every POST and PATCH is sent with an `Idempotency-Key`. A retry with the same key returns the first
@@ -48,6 +66,10 @@ npx mcp-ads tools                                  # categories
 npx mcp-ads tools meta_ads_action --search insights
 npx mcp-ads run meta_ads_action meta_ads_list_ad_accounts '{}' --profile <id>
 npx mcp-ads run meta_ads_action meta_ads_update_status '{"status":"PAUSED"}' --profile <id> --dry-run
+npx mcp-ads run ga4_action ga4_run_report '{...}' --profile <id> --async   # 202, then waits
+npx mcp-ads job <job-id> --wait
+npx mcp-ads sandbox meta_ads_action meta_ads_get_insights '{}'             # no key needed
+npx mcp-ads profiles --all
 npx mcp-ads profile-create "Acme" --external-id cust_1
 npx mcp-ads connect meta_ads --profile <id>
 ```

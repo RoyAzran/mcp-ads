@@ -1,6 +1,6 @@
 {
   "name": "mcp-ads",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Official MCP Ads SDK and CLI: connect your customers' Meta Ads, Google Ads, GA4 and Search Console accounts and run 3,000+ marketing tools on them through the MCP Ads Developer API.",
   "license": "MIT",
   "homepage": "https://mcp-ads.com/developers",
