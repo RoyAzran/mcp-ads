@@ -6,6 +6,8 @@ MCP Ads, the ads MCP server by Roy Azran. Hosted at [mcp-ads.com](https://mcp-ad
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![CI](https://github.com/RoyAzran/mcp-ads/actions/workflows/ci.yml/badge.svg)](https://github.com/RoyAzran/mcp-ads/actions/workflows/ci.yml)
+[![MCP Ads MCP connector](https://glama.ai/mcp/connectors/com.mcp-ads/mcp-ads/badges/score.svg)](https://glama.ai/mcp/connectors/com.mcp-ads/mcp-ads)
+[![RoyAzran/mcp-ads MCP server](https://glama.ai/mcp/servers/RoyAzran/mcp-ads/badges/score.svg)](https://glama.ai/mcp/servers/RoyAzran/mcp-ads)
 
 **Open-source (MIT) MCP server for Google Ads, Meta Ads (Facebook & Instagram),
 GA4, Search Console, Tag Manager, TikTok, LinkedIn, Microsoft Ads and more.**
