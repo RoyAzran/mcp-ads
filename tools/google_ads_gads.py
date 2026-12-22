@@ -8883,7 +8883,7 @@ def gads_get_experiment_results(
         conditions.append(f"segments.date BETWEEN '{start_date}' AND '{end_date}'")
     gaql = f"""SELECT experiment_arm.name, experiment_arm.control, experiment_arm.traffic_split,
               metrics.clicks, metrics.impressions, metrics.cost_micros,
-              metrics.conversions, metrics.conversion_value, metrics.ctr
+              metrics.conversions, metrics.conversions_value, metrics.ctr
        FROM experiment_arm
        WHERE experiment_arm.experiment = 'customers/{cid}/experiments/{experiment_id or ""}'"""
     rows = _search(gaql, customer_id or '')
@@ -9853,7 +9853,7 @@ def gads_get_shopping_performance(
     if campaign_id: conditions.append(f'campaign.id = {campaign_id}')
     gaql = f"""SELECT shopping_performance_view.resource_name,
               metrics.impressions, metrics.clicks, metrics.cost_micros,
-              metrics.conversions, metrics.conversion_value,
+              metrics.conversions, metrics.conversions_value,
               metrics.search_impression_share,
               campaign.name, campaign.shopping_setting.merchant_id
        FROM shopping_performance_view
@@ -9881,12 +9881,12 @@ def gads_get_shopping_product_report(
         shopping_product.item_id,
         shopping_product.title,
         shopping_product.brand,
-        shopping_product.merchant_id,
+        shopping_product.merchant_center_id,
         metrics.clicks,
         metrics.impressions,
         metrics.cost_micros,
         metrics.conversions,
-        metrics.conversion_value
+        metrics.conversions_value
       FROM shopping_product
       {where_clause}
       LIMIT {limit or 200}
